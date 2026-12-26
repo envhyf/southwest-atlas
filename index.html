@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>西南山河</title>
+<meta name="description" content="中国西南的八条大河与三十一列山脉，以流域为界的一张轻地图。">
+<meta name="theme-color" content="#f1f5f6">
+<link rel="preload" href="fonts/serif-300.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="map" tabindex="0" role="application" aria-label="中国西南水系与山脉地图。方向键平移，加减键缩放，Esc 返回全图。"></canvas>
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div id="tip" role="status"></div>
+</main>
+<div id="sheet">
+<button id="grip" type="button" aria-label="展开说明与剖面" aria-expanded="false"></button>
+<header id="head" aria-live="polite"></header>
+<section id="foot" aria-label="流域与河流纵剖面">
+  <div id="basins" role="group" aria-label="选择流域"></div>
+  <figure id="profile"><figcaption><span id="pcap"></span></figcaption><svg id="chart" role="img" aria-label="八条大河从源头到图幅边缘的海拔变化"></svg></figure>
+</section>
+</div>
+<nav id="tools" aria-label="地图工具">
+  <div id="regions" role="group" aria-label="区域"></div>
+  <div id="search"><input id="q" type="search" placeholder="寻河、山、城、路" aria-label="搜索河流、山峰、湖泊、城镇或古道" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits"><ul id="hits" role="listbox" hidden></ul></div>
+</nav>
+<div id="side">
+  <div id="layers" role="group" aria-label="图层"></div>
+  <div id="zoom" role="group" aria-label="缩放"><button id="zi" aria-label="放大">＋</button><button id="zo" aria-label="缩小">－</button></div>
+</div>
+<p id="credit"><span>河网 HydroRIVERS · 高程 Terrain Tiles（AWS）· </span><span>名称与都江堰干渠 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></span></p>
+<script src="data.js"></script>
+<script src="roads.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
