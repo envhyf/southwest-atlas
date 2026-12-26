@@ -104,3 +104,11 @@ html{overscroll-behavior:none;-webkit-text-size-adjust:100%}button,#sheet,#tools
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #credit a{color:inherit}#credit span{display:inline-block;white-space:nowrap}
+
+@media(min-width:761px) and (min-height:501px){
+  #roads{max-height:calc(100vh - 425px);overflow-y:auto;pointer-events:auto}
+}
+@media(max-width:480px){
+  #roads{grid-template-columns:repeat(3,1fr)}
+  #head #roads button{min-height:36px}
+}

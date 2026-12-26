@@ -263,7 +263,8 @@ grip.addEventListener('click',e=>{if(e.timeStamp-lift>80)step()});
 /* ---------- search ---------- */
 const qi=$('#q'),hits=$('#hits'),TYPE={basin:'流域',river:'河流',peak:'山峰',range:'山脉',lake:'湖泊',junc:'汇流处',city:'城镇',road:'古道'};
 const ALL=[...A.basins,...RS,...A.ranges,...A.peaks,...A.lakes,...A.cities,...A.junc,...ROADS];let cand=[],ci=0;
-function find(){const s=qi.value.trim();cand=s?ALL.filter(o=>o.n.includes(s)).sort((a,b)=>b.n.startsWith(s)-a.n.startsWith(s)).slice(0,30):[];ci=0;hits.hidden=!s;qi.setAttribute('aria-expanded',!!s);
+function find(){const s=qi.value.trim();cand=s?ALL.filter(o=>o.n.includes(s) ||
+    (o.kind==='road' && (o.g.includes(s) || (o.n==='成渝东大路' && '成渝古驿道'.includes(s)) || o.st.some(stop=>stop.n.includes(s)) || (o.n==='阆剑古道' && '阆剑古驿道'.includes(s))))).sort((a,b)=>b.n.startsWith(s)-a.n.startsWith(s)).slice(0,30):[];ci=0;hits.hidden=!s;qi.setAttribute('aria-expanded',!!s);
   hits.innerHTML=cand.length?cand.map((o,i)=>`<li role="option" id="h${i}" aria-selected="${!i}">${o.n}<span>${TYPE[o.kind]}${o.kind==='river'?' · '+A.basins[o.b].n:''}</span></li>`).join(''):'<li>图中没有这个名字</li>'}
 qi.addEventListener('input',find);
 const pickHit=i=>{const o=cand[i];if(!o)return;qi.value='';hits.hidden=true;qi.setAttribute('aria-expanded',false);qi.blur();select(o)};
